@@ -1,0 +1,54 @@
+{
+  "name": "vscode-claude-statusline",
+  "displayName": "VS Code Claude Usage Limit",
+  "description": "Displays Claude token usage limits in the status bar",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-claude-statusline.refresh",
+        "title": "Refresh Claude Usage"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Claude Usage Limit",
+      "properties": {
+        "vscode-claude-statusline.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Paperclip API key (optional, will use environment if not set)"
+        },
+        "vscode-claude-statusline.refreshInterval": {
+          "type": "number",
+          "default": 300,
+          "description": "Refresh interval in seconds (default: 5 minutes)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext .ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.0",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.120.0",
+    "eslint": "^8.50.0",
+    "typescript": "^5.9.3",
+    "vscode-test": "^1.5.0"
+  }
+}
